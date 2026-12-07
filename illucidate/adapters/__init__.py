@@ -1,4 +1,3 @@
-```python
 """
 Illucidate Data Adapters - Universal data loading for growth curve analysis.
 """
@@ -8,11 +7,13 @@ from typing import Union
 
 from .base import BaseLoader, GrowthCurveDataset, DataFormat
 from .excel import MultiSheetExcelLoader
+from .victor_nivo_list import VictorNivoListLoader
 from .interactive import InteractiveDataHelper
 
 
 # List of all available loaders (in priority order)
 LOADERS = [
+    VictorNivoListLoader,
     MultiSheetExcelLoader,
 ]
 
@@ -33,7 +34,7 @@ def load_data(filepath: Union[str, Path], **kwargs) -> GrowthCurveDataset:
     Example:
         >>> from illucidate.adapters import load_data
         >>> dataset = load_data('growth_curves.xlsx')
-        >>> wide_df = dataset.to_wide_format()
+        >>> table = dataset.to_analyzer_format()
     """
     filepath = Path(filepath)
     
@@ -65,8 +66,6 @@ __all__ = [
     'BaseLoader',
     'DataFormat',
     'MultiSheetExcelLoader',
+    'VictorNivoListLoader',
     'InteractiveDataHelper',
 ]
-```
-
----

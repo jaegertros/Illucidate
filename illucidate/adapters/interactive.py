@@ -1,4 +1,3 @@
-```python
 """
 Interactive helper for diagnosing and loading unknown data formats.
 """
@@ -111,6 +110,3 @@ class InteractiveDataHelper:
             report.append(f"❌ Error reading CSV: {e}")
         
         return "\n".join(report)
-```
-
----

@@ -94,8 +94,14 @@ class VictorNivoListLoader(BaseLoader):
             'conditions': {}
         }
         
+        seen = {}
         for section in sections:
             meas_type = section['measurement_type']
+            # Some exports repeat a name (e.g. four 'ABS (F)-Kinetics' sections).
+            # Number the repeats so they do not overwrite each other.
+            seen[meas_type] = seen.get(meas_type, 0) + 1
+            if seen[meas_type] > 1:
+                meas_type = f"{meas_type} ({seen[meas_type]})"
             meas_data = self._parse_measurement_section(
                 df_full, section['data_start_row'], section['time_row']
             )
@@ -223,6 +229,11 @@ class VictorNivoListLoader(BaseLoader):
         
         # Load layout file
         df_layout = pd.read_excel(layout_path, sheet_name=0, header=None)
+        
+        # Skip any header row: start at the row labeled 'A' if there is one
+        labels = df_layout.iloc[:, 0].astype(str).str.strip().tolist()
+        if 'A' in labels:
+            df_layout = df_layout.iloc[labels.index('A'):].reset_index(drop=True)
         
         # Parse into well names
         layout = {}

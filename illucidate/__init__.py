@@ -1,12 +1,10 @@
-```python
 """
-Illucidate - AI-powered early detection for bacterial strain classification.
+Illucidate - exploratory analysis of bacterial growth and luminescence curves.
 
 Quick Start:
     >>> from illucidate import load_data, EarlyDetectionAnalyzer
     >>> dataset = load_data('growth_curves.xlsx')
-    >>> wide_df = dataset.to_wide_format()
-    >>> analyzer = EarlyDetectionAnalyzer(wide_df)
+    >>> analyzer = EarlyDetectionAnalyzer(dataset.to_analyzer_format())
 """
 
 __version__ = '0.1.0'
@@ -15,6 +13,3 @@ from .adapters import load_data, GrowthCurveDataset
 from .core import EarlyDetectionAnalyzer
 
 __all__ = ['load_data', 'GrowthCurveDataset', 'EarlyDetectionAnalyzer']
-```
-
----

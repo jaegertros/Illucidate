@@ -1,4 +1,3 @@
-```python
 """
 Base classes and data structures for Illucidate data adapters.
 
@@ -68,6 +67,28 @@ class GrowthCurveDataset:
         
         return pd.DataFrame(wide_data)
     
+    def to_analyzer_format(self) -> pd.DataFrame:
+        """
+        Convert to the one-row-per-well table that EarlyDetectionAnalyzer expects.
+
+        Columns: Well, Time_{i}_seconds, and {measurement}_T{i}_sec for each
+        measurement type. Replicates within a sample are averaged.
+        """
+        types = self.metadata.get('measurement_types', {})
+        default = self.metadata.get('measurement_type', 'value')
+        scale = 3600 if self.metadata.get('time_unit', 'h') == 'h' else 1
+
+        rows = {}
+        for sample_id, df in self.data.items():
+            mtype = types.get(sample_id, default)
+            well = sample_id[:-len(mtype) - 1] if sample_id in types else sample_id
+            row = rows.setdefault(well, {'Well': well})
+            series = df.groupby('time')['value'].mean()
+            for i, (time, value) in enumerate(series.items()):
+                row.setdefault(f'Time_{i}_seconds', float(time) * scale)
+                row[f'{mtype}_T{i}_sec'] = float(value)
+        return pd.DataFrame(list(rows.values()))
+
     def summary(self) -> str:
         """Generate dataset summary."""
         n_samples = len(self.data)
@@ -111,6 +132,3 @@ class BaseLoader:
     def detect_format(self) -> bool:
         """Check if this loader can handle the file."""
         raise NotImplementedError("Subclasses must implement detect_format()")
-```
-
----

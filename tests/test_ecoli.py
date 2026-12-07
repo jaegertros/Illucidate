@@ -1,4 +1,3 @@
-```python
 #!/usr/bin/env python3
 """
 Test script for E. coli reduced genome dataset.
@@ -102,6 +101,3 @@ def test_ecoli_dataset():
 
 if __name__ == '__main__':
     test_ecoli_dataset()
-```
-
----

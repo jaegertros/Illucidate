@@ -1,4 +1,3 @@
-```python
 """
 Excel file loaders for Illucidate.
 """
@@ -91,6 +90,3 @@ class MultiSheetExcelLoader(BaseLoader):
         }
         
         return GrowthCurveDataset(data, metadata)
-```
-
----

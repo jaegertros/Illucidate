@@ -13,11 +13,11 @@ setup(
     name="illucidate",
     version="0.1.0",
     author="Caleb Waddell",
-    author_email="your.email@purdue.edu",  # Update this
-    description="AI-powered early detection for bacterial strain classification from growth curves",
+    author_email="cwaddell13@gmail.com",
+    description="Exploratory analysis of bacterial growth and luminescence curves from plate readers",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/illucidate",  # Update this
+    url="https://github.com/jaegertros/illucidate",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 3 - Alpha",
@@ -46,11 +46,6 @@ setup(
             "black>=22.0.0",
             "flake8>=4.0.0",
             "jupyter>=1.0.0",
-        ],
-    },
-    entry_points={
-        "console_scripts": [
-            "illucidate-test=illucidate.scripts.test_ecoli:test_ecoli_dataset",
         ],
     },
 )
